@@ -6,9 +6,7 @@ object Validation {
 
     fun validatePurchaseAmount(input: String?): Int {
         val amount = parseAndValidateNumeric(
-            input,
-            "[ERROR] 구입 금액을 입력해야 합니다.",
-            "[ERROR] 구입 금액은 숫자여야 합니다."
+            input, "[ERROR] 구입 금액을 입력해야 합니다.", "[ERROR] 구입 금액은 숫자여야 합니다."
         )
         validatePurchaseRules(amount)
         return amount
@@ -22,9 +20,7 @@ object Validation {
 
     fun validateBonusNumber(input: String?, winningNumbers: List<Int>): Int {
         val bonusNumber = parseAndValidateNumeric(
-            input,
-            "[ERROR] 보너스 번호를 입력해야 합니다.",
-            "[ERROR] 보너스 번호는 숫자여야 합니다."
+            input, "[ERROR] 보너스 번호를 입력해야 합니다.", "[ERROR] 보너스 번호는 숫자여야 합니다."
         )
         validateBonusRules(bonusNumber, winningNumbers)
         return bonusNumber
@@ -79,3 +75,4 @@ object Validation {
         }
     }
 }
+

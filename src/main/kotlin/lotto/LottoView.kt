@@ -5,52 +5,44 @@ import lotto.Lotto
 import lotto.LottoRank
 
 object LottoView {
-    fun promptPurchaseAmount(){
+    fun readPurchaseAmount(): String? {
         println("구입금액을 입력해 주세요.")
+        return Console.readLine()
     }
 
-    fun readPurchaseAmount(): String = Console.readLine()
-
-    fun printPurchasedLottos(lottos: List<Lotto>){
+    fun printPurchasedLottos(lottos: List<Lotto>) {
         println("\n${lottos.size}개를 구매했습니다.")
         lottos.forEach {
             println(it.getSortedNumbers())
         }
     }
 
-    fun promptWinningNumbers(){
+    fun readWinningNumbers(): String? {
         println("\n당첨 번호를 입력해 주세요.")
+        return Console.readLine()
     }
 
-    fun readWinningNumbers():String {
-        val winningnumbers = Console.readLine()
-        return winningnumbers
-    }
-
-    fun promptBonusNumber(){
+    fun readBonusNumber(): String? {
         println("\n보너스 번호를 입력해 주세요.")
+        return Console.readLine()
     }
 
-    fun readBonusNumber(): String{
-        val bonusnumber = Console.readLine()
-        return bonusnumber
-    }
-
-    fun printStatistics(result: Map<LottoRank, Int>){
+    fun printStatistics(result: Map<LottoRank, Int>) {
         println("\n당첨 통계")
         println("---")
-        LottoRank.getStatisticsRanks().forEach { rank->
+        LottoRank.getStatisticsRanks().forEach { rank ->
             val count = result.getOrDefault(rank, 0)
-            println("${rank.description} (${rank.getFormattedPrize()}원) - ${count}개")
+            println("${rank.description} (${rank.formattedPrize}원) - ${count}개")
         }
     }
 
-    fun printProfitRate(rate: Double){
-        println("총 수익률은 ${rate}%입니다.")
+    fun printProfitRate(rate: Double) {
+        val formattedRate = String.format("%.1f", rate)
+        println("총 수익률은 ${formattedRate}%입니다.")
     }
 
-    fun printError(message: String?){
-        if (message != null && message.startsWith("[ERROR]")){
+    fun printError(message: String?) {
+        if (message != null && message.startsWith("[ERROR]")) {
             println(message)
         }
     }

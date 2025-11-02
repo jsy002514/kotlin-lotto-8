@@ -18,15 +18,20 @@ object Controller {
         LottoView.printProfitRate(profitRate)
     }
 
-    private fun getValidPurchaseAmount(): Int {
+    private fun <T> getValidInput(validationLogic: () -> T): T {
         while (true) {
             try {
-                LottoView.promptPurchaseAmount()
-                val input = LottoView.readPurchaseAmount()
-                return Validation.validatePurchaseAmount(input)
+                return validationLogic()
             } catch (e: IllegalArgumentException) {
                 LottoView.printError(e.message)
             }
+        }
+    }
+
+    private fun getValidPurchaseAmount(): Int {
+        return getValidInput {
+            val input = LottoView.readPurchaseAmount()
+            Validation.validatePurchaseAmount(input)
         }
     }
 
@@ -37,26 +42,16 @@ object Controller {
     }
 
     private fun getValidWinningNumbers(): List<Int> {
-        while (true) {
-            try {
-                LottoView.promptWinningNumbers()
-                val input = LottoView.readWinningNumbers()
-                return Validation.validateWinningNumbers(input)
-            } catch (e: IllegalArgumentException) {
-                LottoView.printError(e.message)
-            }
+        return getValidInput {
+            val input = LottoView.readWinningNumbers()
+            Validation.validateWinningNumbers(input)
         }
     }
 
     private fun getValidBonusNumber(winningNumbers: List<Int>): Int {
-        while (true) {
-            try {
-                LottoView.promptBonusNumber()
-                val input = LottoView.readBonusNumber()
-                return Validation.validateBonusNumber(input, winningNumbers)
-            } catch (e: IllegalArgumentException) {
-                LottoView.printError(e.message)
-            }
+        return getValidInput {
+            val input = LottoView.readBonusNumber()
+            Validation.validateBonusNumber(input, winningNumbers)
         }
     }
 }

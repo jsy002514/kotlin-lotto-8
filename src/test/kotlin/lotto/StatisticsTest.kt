@@ -3,6 +3,7 @@ package lotto
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.DisplayName
+
 class StatisticsTest {
 
     @Test

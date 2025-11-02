@@ -95,8 +95,6 @@ class InputTest {
             .hasMessageContaining("[ERROR] 로또 번호는 ${Constants.LOTTO_NUMBER_MIN}부터 ${Constants.LOTTO_NUMBER_MAX} 사이의 숫자여야 합니다.")
     }
 
-    // --- 3. validateBonusNumber 테스트 ---
-
     @Test
     @DisplayName("보너스 번호가 null이면 예외가 발생한다")
     fun `보너스 번호가 null이면 예외가 발생한다`() {
