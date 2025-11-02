@@ -25,7 +25,7 @@ class InputTest {
     fun `구입 금액이 1000원 미만이면 예외가 발생한다`(){
         assertThatThrownBy { Validation.validatePurchaseAmount("0") }
             .isInstanceOf(IllegalArgumentException::class.java)
-            .hasMessageContaining("[ERROR] 당첨 번호는 6개여야 합니다.")
+            .hasMessageContaining("[ERROR] 구입 금액은 0보다 커야 합니다.")
     }
 
     @Test
