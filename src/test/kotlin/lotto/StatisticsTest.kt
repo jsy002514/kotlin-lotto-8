@@ -17,9 +17,9 @@ class StatisticsTest {
             Lotto(listOf(1,2,3,4,5,6))
         )
 
-        val statistics = LottoStatistics(purchasedLottos, winningLotto)
+        val statistics = Statistics(purchasedLottos, winningLotto)
 
-        val results = statistics.getResults()
+        val results = statistics.results
 
         assertThat(results[LottoRank.FIFTH]).isEqualTo(1)
         assertThat(results[LottoRank.FOURTH]).isEqualTo(1)
@@ -40,11 +40,11 @@ class StatisticsTest {
             Lotto(listOf(1,2,3,4,5,6))
         )
         val purchaseMoney = 8000
-        val statistics = LottoStatistics(purchasedLottos, winningLotto)
+        val statistics = Statistics(purchasedLottos, winningLotto)
 
         //(5,000+50,000+1,500,000+30,000,000+2,000,000,000)/8,000 * 100 = 25,394,437.5%
         val profitRate = statistics.calculateProfitRate(purchaseMoney)
 
-        assertThat(profitRate).isEqualTo(25,394,437.5)
+        assertThat(profitRate).isEqualTo(25394437.5)
     }
 }

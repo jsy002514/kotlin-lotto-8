@@ -6,9 +6,8 @@ class Statistics(
     private val purchasedLottos: List<Lotto>,
     private val winningLotto: WinningLotto) {
 
-    private val results: Map<LottoRank, Int> by lazy{
-        calculateResults()
-    }
+     val results: Map<LottoRank, Int> = calculateResults()
+
 
     private fun calculateResults():Map<LottoRank, Int>{
         val rankCounts = LottoRank.values().associateWith{0}.toMutableMap()
@@ -18,10 +17,6 @@ class Statistics(
                 rankCounts[rank] = rankCounts.getOrDefault(rank, 0) + 1
             }
         return rankCounts
-    }
-
-    fun getResults() : Map<LottoRank, Int>{
-        return results()
     }
 
     fun calculateProfitRate(purchaseMoney: Int): Double{

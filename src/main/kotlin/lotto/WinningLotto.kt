@@ -11,7 +11,7 @@ class WinningLotto(private val winningLotto: Lotto, private val bonusNumber: Int
         val matchCount = lotto.getSortedNumbers().count{winningLotto.contains(it)}
         val bonusMatch = lotto.contains(bonusNumber)
 
-        return LottoRank.of(matchCount, bonusNumber)
+        return LottoRank.of(matchCount, bonusMatch)
     }
 
 }

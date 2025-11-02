@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test
 import org.assertj.core.api.Assertions.assertThatThrownBy
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
+import lotto.util.Validation
 
 class InputTest {
     @Test
@@ -17,7 +18,7 @@ class InputTest {
     fun `구입 금액이 1000원 단위가 아니면 예외가 발생한다`(){
         assertThatThrownBy { Validation.validatePurchaseAmount("2025")}
             .isInstanceOf(IllegalArgumentException::class.java)
-            .hasMessageContaining("[ERROR] 구입 금액은 1,000원 단위여야 합니다.")
+            .hasMessageContaining("[ERROR] 구입 금액은 1000원 단위여야 합니다.")
     }
 
     @Test
@@ -48,7 +49,7 @@ class InputTest {
             .isInstanceOf(IllegalArgumentException::class.java)
             .hasMessageContaining("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.")
 
-        assertThatThrownBy { Validation.validateBonusNumbers("46", listOf("0,1,2,3,4,5"))}
+        assertThatThrownBy { Validation.validateBonusNumber("46", listOf(0,1,2,3,4,5))}
             .isInstanceOf(IllegalArgumentException::class.java)
             .hasMessageContaining("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.")
     }
